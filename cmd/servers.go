@@ -2,7 +2,6 @@ package cmd
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
 
 	"github.com/spf13/cobra"
@@ -30,15 +29,10 @@ var serversCmd = &cobra.Command{
 		isJsonOutput, _ := cmd.Flags().GetBool("json")
 
 		if isJsonOutput {
-			guildsJson, err := json.Marshal(guilds)
-			if err != nil {
-				fmt.Println("Error:", err)
-				return
-			}
-			fmt.Println(string(guildsJson))
+			printJSON(guilds)
 		} else {
-			for _, g := range *guilds {
-				fmt.Println("id:", g.Id, "name:", g.Name)
+			for _, guild := range *guilds {
+				fmt.Println("id:", guild.ID, "name:", guild.Name)
 			}
 		}
 

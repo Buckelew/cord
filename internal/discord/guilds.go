@@ -6,7 +6,7 @@ import (
 )
 
 type Guild struct {
-	Id          string   `json:"id"`
+	ID          string   `json:"id"`
 	Name        string   `json:"name"`
 	Icon        string   `json:"icon"`
 	Banner      string   `json:"banner"`

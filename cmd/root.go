@@ -3,6 +3,7 @@ package cmd
 import (
 	"cord/internal/config"
 	"cord/internal/discord"
+	"encoding/json"
 	"fmt"
 	"os"
 
@@ -30,4 +31,13 @@ func newClient() (*discord.Client, error) {
 		return nil, fmt.Errorf("retrieving auth token: %w", err)
 	}
 	return discord.NewClient(token), nil
+}
+
+func printJSON(v any) {
+	data, err := json.Marshal(v)
+	if err != nil {
+		fmt.Println("Error:", err)
+		return
+	}
+	fmt.Println(string(data))
 }
