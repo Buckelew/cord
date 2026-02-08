@@ -6,6 +6,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"reflect"
+	"strings"
 
 	"github.com/spf13/cobra"
 )
@@ -33,11 +35,56 @@ func newClient() (*discord.Client, error) {
 	return discord.NewClient(token), nil
 }
 
-func printJSON(v any) {
+func jsonFieldNames[T any]() []string {
+	t := reflect.TypeFor[T]()
+	var names []string
+	for i := 0; i < t.NumField(); i++ {
+		tag := t.Field(i).Tag.Get("json")
+		if tag != "" && tag != "-" {
+			names = append(names, strings.Split(tag, ",")[0])
+		}
+	}
+	return names
+}
+
+func outputJSON(v any, fields []string) {
+	if len(fields) == 0 {
+		data, err := json.Marshal(v)
+		if err != nil {
+			fmt.Println("Error:", err)
+			return
+		}
+		fmt.Println(string(data))
+		return
+	}
+
 	data, err := json.Marshal(v)
 	if err != nil {
 		fmt.Println("Error:", err)
 		return
 	}
-	fmt.Println(string(data))
+	var maps []map[string]any
+	err = json.Unmarshal(data, &maps)
+	if err != nil {
+		fmt.Println("Error:", err)
+		return
+	}
+
+	filtered := make([]map[string]any, len(maps))
+	for i, obj := range maps {
+		m := make(map[string]any)
+		for _, f := range fields {
+			if val, ok := obj[f]; ok {
+				m[f] = val
+			}
+		}
+		filtered[i] = m
+	}
+
+	out, err := json.Marshal(filtered)
+	if err != nil {
+		fmt.Println("Error:", err)
+		return
+	}
+	fmt.Println(string(out))
 }

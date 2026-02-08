@@ -29,9 +29,9 @@ var serversCmd = &cobra.Command{
 		isJsonOutput, _ := cmd.Flags().GetBool("json")
 
 		if isJsonOutput {
-			printJSON(guilds)
+			outputJSON(guilds, nil)
 		} else {
-			for _, guild := range *guilds {
+			for _, guild := range guilds {
 				fmt.Println("id:", guild.ID, "name:", guild.Name)
 			}
 		}

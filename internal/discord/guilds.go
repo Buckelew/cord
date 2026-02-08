@@ -15,7 +15,7 @@ type Guild struct {
 	Features    []string `json:"features"`
 }
 
-func (c *Client) GetGuilds(ctx context.Context) (*[]Guild, error) {
+func (c *Client) GetGuilds(ctx context.Context) ([]Guild, error) {
 	resp, err := c.client.Get(ctx, baseURL+"/users/@me/guilds", c.headers())
 	if err != nil {
 		return nil, err
@@ -25,6 +25,6 @@ func (c *Client) GetGuilds(ctx context.Context) (*[]Guild, error) {
 	}
 
 	var guilds []Guild
-	err = resp.JSON(&guilds)
-	return &guilds, err
+	err = resp.JSON(guilds)
+	return guilds, err
 }

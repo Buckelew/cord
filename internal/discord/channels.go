@@ -35,7 +35,7 @@ type Channel struct {
 	ThemeColor           *int                  `json:"theme_color"`
 }
 
-func (c *Client) GetChannels(ctx context.Context, guildID string) (*[]Channel, error) {
+func (c *Client) GetChannels(ctx context.Context, guildID string) ([]Channel, error) {
 	resp, err := c.client.Get(ctx, baseURL+"/guilds/"+guildID+"/channels", c.headers())
 	if err != nil {
 		return nil, err
@@ -44,6 +44,6 @@ func (c *Client) GetChannels(ctx context.Context, guildID string) (*[]Channel, e
 		return nil, fmt.Errorf("unexpected status code: %d", resp.StatusCode)
 	}
 	var channels []Channel
-	err = resp.JSON(&channels)
-	return &channels, err
+	err = resp.JSON(channels)
+	return channels, err
 }

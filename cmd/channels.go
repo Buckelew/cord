@@ -29,9 +29,9 @@ var channelsCmd = &cobra.Command{
 		isJsonOutput, _ := cmd.Flags().GetBool("json")
 
 		if isJsonOutput {
-			printJSON(channels)
+			outputJSON(channels, nil)
 		} else {
-			for _, channel := range *channels {
+			for _, channel := range channels {
 				fmt.Println("id:", channel.ID, "name:", channel.Name)
 			}
 		}
