@@ -9,7 +9,7 @@ import (
 
 var serversCmd = &cobra.Command{
 	Use:   "servers",
-	Short: "List Discord servers (guilds)",
+	Short: "List Discord servers",
 	Run: func(cmd *cobra.Command, args []string) {
 		c, err := newClient()
 		if err != nil {
