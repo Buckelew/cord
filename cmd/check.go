@@ -20,13 +20,9 @@ var checkCmd = &cobra.Command{
 
 		ctx := context.Background()
 
-		resp, err := c.GetMe(ctx)
+		_, err = c.GetMe(ctx)
 		if err != nil {
 			fmt.Println("Error:", err)
-			return
-		}
-		if resp.StatusCode != 200 {
-			fmt.Println("Error:", resp.StatusCode)
 			return
 		}
 

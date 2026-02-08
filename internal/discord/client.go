@@ -8,13 +8,13 @@ const baseURL = "https://discord.com/api/v9"
 
 type Client struct {
 	client *client.Client
-	token string
+	token  string
 }
 
-func NewClient(token string ) *Client {
+func NewClient(token string) *Client {
 	return &Client{
 		client: client.NewClient("chrome-144"),
-		token: token,
+		token:  token,
 	}
 }
 
