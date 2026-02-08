@@ -44,6 +44,6 @@ func (c *Client) GetChannels(ctx context.Context, guildID string) ([]Channel, er
 		return nil, fmt.Errorf("unexpected status code: %d", resp.StatusCode)
 	}
 	var channels []Channel
-	err = resp.JSON(channels)
+	err = resp.JSON(&channels)
 	return channels, err
 }
